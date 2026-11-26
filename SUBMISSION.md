@@ -4,11 +4,11 @@
 > itself.
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
-> - Demo video: <PASTE YOUTUBE URL> (AL records + posts to YouTube)
+> - Demo video: <PASTE YOUTUBE URL> (JIN records, AL posts to YouTube)
 > Contact for the submission: aldyfitry67@gmail.com
 
 ## Title
-**GhostBoard — The BBS Is Back, for Places the Algorithm Forgot**
+**GhostBoard — The BBS Is Back for Places the Algorithm Forgot**
 
 ## Tagline
 The village bulletin board, back from the dead: an offline-first board
@@ -68,8 +68,8 @@ Kiro CLI/Web were not used for this build. Kiro never touched accounts
 or the submission itself.
 
 ## Testing instructions for judges (paste into the private field)
-- **Live app URL:** <PASTE AFTER DEPLOY — GitHub Pages URL>
-- **Repo:** <PASTE PUBLIC GITHUB URL> (MIT license, `.kiro/` at root)
+- **Live app URL:** https://hasanasgap.github.io/ghostboard/
+- **Repo:** https://github.com/HasanAsgap/ghostboard (MIT license, `.kiro/` at root)
 - No login is needed. Open the URL and the board loads with 12
   listings from Jatirejo Harbor.
 - Try this 60-second path:
