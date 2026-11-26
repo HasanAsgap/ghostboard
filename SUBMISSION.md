@@ -1,8 +1,10 @@
 # GhostBoard — Draft Devpost Submission (Kiroween 2026)
 
-> DRAFT — fill in the GitHub URL, live URL, and YouTube link after the
-> repo is pushed and the video is recorded. Do not submit this file
-> itself; copy its fields into the Devpost form.
+> DRAFT — copy its fields into the Devpost form; do not submit this file
+> itself.
+> - Repo: https://github.com/HasanAsgap/ghostboard
+> - Live app: https://hasanasgap.github.io/ghostboard/
+> - Demo video: <PASTE YOUTUBE URL> (AL records + posts to YouTube)
 > Contact for the submission: aldyfitry67@gmail.com
 
 ## Title

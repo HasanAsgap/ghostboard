@@ -6,8 +6,8 @@
 > Before publishing, replace the three placeholders: repo URL, live app
 > URL, and YouTube demo URL.
 >
-> - Repo: <PASTE PUBLIC GITHUB URL>
-> - Live app: <PASTE LIVE URL>
+> - Repo: https://github.com/HasanAsgap/ghostboard
+> - Live app: https://hasanasgap.github.io/ghostboard/
 > - Demo video: <PASTE YOUTUBE URL>
 
 ## The dead tech: a bulletin board for a village the algorithm forgot
