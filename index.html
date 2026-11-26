@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostBoard — The BBS Is Back</title>
+<meta name="description" content="GhostBoard revives the community bulletin board (BBS) as an offline-first board for fishing villages and rural communities. No login, no server.">
+<meta name="theme-color" content="#0b1c2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="ghost" aria-hidden="true">👻</span>
+    <div>
+      <h1>GhostBoard</h1>
+      <p class="tagline" data-i18n="tagline">The village board, back from the dead. Post it once — the whole harbor sees it.</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="net-status" role="status" aria-live="polite">
+      <span id="lantern" class="lantern on" aria-hidden="true"></span>
+      <span id="net-status-text">Online — the lantern is lit</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="lang-en" class="active">EN</button>
+      <button type="button" id="lang-id">ID</button>
+    </div>
+  </div>
+</header>
+
+<div id="fog-bar" class="fog-bar" aria-hidden="true"><span>〜 〜 〜</span></div>
+<p id="queue-banner" class="queue-banner" hidden></p>
+
+<main class="layout">
+  <section class="board-section" aria-label="Community board">
+    <div class="board-head">
+      <h2>⚓ Jatirejo Harbor</h2>
+      <p id="count-text" class="count"></p>
+    </div>
+    <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
+    <input id="search-input" class="search" type="search" data-i18n-ph="searchPh" placeholder="Search the board…" aria-label="Search the board">
+    <div id="board" class="board"></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-label="Post a notice">
+      <h2 data-i18n="postTitle">Pin a new notice</h2>
+      <form id="post-form">
+        <label><span data-i18n="fTitle">Title</span>
+          <input id="f-title" type="text" maxlength="120" required>
+        </label>
+        <label><span data-i18n="fCategory">Category</span>
+          <select id="f-category"></select>
+        </label>
+        <label><span data-i18n="fSpecies">Fish species (for catch)</span>
+          <select id="f-species"></select>
+        </label>
+        <div class="row">
+          <label><span data-i18n="fQty">Quantity (kg)</span>
+            <input id="f-qty" type="number" min="1" step="any" inputmode="decimal">
+          </label>
+          <label><span data-i18n="fPrice">Price (Rp / kg)</span>
+            <input id="f-price" type="number" min="1" step="any" inputmode="decimal">
+          </label>
+        </div>
+        <label><span data-i18n="fDesc">Description</span>
+          <textarea id="f-desc" rows="4" maxlength="600" required></textarea>
+        </label>
+        <label><span data-i18n="fName">Your name</span>
+          <input id="f-name" type="text" maxlength="60" required>
+        </label>
+        <label><span data-i18n="fContact">Contact (optional)</span>
+          <input id="f-contact" type="text" maxlength="60" autocomplete="off">
+        </label>
+        <button type="submit" class="primary" data-i18n="fSubmit">Pin it to the board</button>
+        <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+      <label class="check-line">
+        <input type="checkbox" id="simulate-offline">
+        <span data-i18n="simulate">Demo: simulate offline</span>
+      </label>
+      <button type="button" id="reset-demo" class="secondary" data-i18n="reset">Reset demo data</button>
+    </section>
+
+    <section class="panel" aria-label="Crew on duty">
+      <h2 data-i18n="crewTitle">Crew on Duty</h2>
+      <p data-i18n="crewIntro">Three ghost agents check every notice before it stays on the board. Nothing here calls a server — every check runs on this device.</p>
+      <ul class="crew-list">
+        <li>🛡️ <strong data-i18n="crewMaster">Harbor Master — moderation</strong><br>
+          <span class="muted">Flags links, “transfer first” and prize bait.</span></li>
+        <li>🌐 <strong data-i18n="crewTranslator">Translator — language</strong><br>
+          <span class="muted">Detects EN / ID and marks whether both versions exist.</span></li>
+        <li>💰 <strong data-i18n="crewPrice">Price Watcher — fair price</strong><br>
+          <span class="muted">Warns when a catch sells &gt;20% below the fair low.</span></li>
+      </ul>
+      <p id="crew-stats" class="crew-stats"></p>
+    </section>
+
+    <section class="panel" aria-label="Fair price guide">
+      <h2 data-i18n="fairTableTitle">Fair-price guide (Rp/kg, Pasuruan harbor, Nov 2026)</h2>
+      <table class="price-table">
+        <thead><tr><th>Fish</th><th>Low</th><th>High</th></tr></thead>
+        <tbody id="price-table-body"></tbody>
+      </table>
+      <p class="muted" data-i18n="fairTableNote">A starting guide, not a live market feed. A listing more than 20% below the low end is flagged.</p>
+    </section>
+
+    <section class="panel" aria-label="How it works">
+      <h2 data-i18n="howTitle">How the board works</h2>
+      <p data-i18n="how1">1. Read without logging in. The board is public, like a harbor chalkboard.</p>
+      <p data-i18n="how2">2. Post while offline. Your notice is saved on this device.</p>
+      <p data-i18n="how3">3. Back online, queued notices sync and the lantern turns green.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>GhostBoard — a resurrection of the BBS for places the algorithm forgot. Kiroween 2026 · MIT License · No account, no server, no tracking.</p>
+</footer>
+
+<script src="price-check.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

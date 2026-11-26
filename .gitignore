@@ -1,0 +1,21 @@
+# GhostBoard — .gitignore
+#
+# IMPORTANT (Kiroween 2026 rule): the .kiro directory MUST be committed.
+# It proves how Kiro was used (specs, steering, hooks, agents).
+# NEVER add .kiro — or any folder under it — to this file.
+# The line below is deliberately ABSENT:  .kiro/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies (there are none at runtime, but keep the repo clean)
+node_modules/
+
+# Local test / coverage artefacts
+coverage/
+*.log
