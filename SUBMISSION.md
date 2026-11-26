@@ -4,7 +4,7 @@
 > itself.
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
-> - Demo video: <PASTE YOUTUBE URL> (JIN records, AL posts to YouTube)
+> - Demo video: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
 > Contact for the submission: aldyfitry67@gmail.com
 
 ## Title

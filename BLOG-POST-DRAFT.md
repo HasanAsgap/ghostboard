@@ -8,7 +8,7 @@
 >
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
-> - Demo video: <PASTE YOUTUBE URL>
+> - Demo video: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
 
 ## The dead tech: a bulletin board for a village the algorithm forgot
 
