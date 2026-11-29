@@ -5,9 +5,7 @@
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
 > - Demo video v1: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
-> - Demo video v2 (2:51, re-recorded 29 Nov 2026): local file, NOT yet
->   uploaded — upload to YouTube as public, then paste the link here
->   and in the Devpost form (it replaces the v1 link).
+> - Demo video v2 (2:51, re-recorded 29 Nov 2026): https://youtu.be/-p9GpmMjCSk (public, uploaded 29 Nov 2026 — replaces the v1 link in the Devpost form).
 > Contact for the submission: aldyfitry67@gmail.com
 
 ## Title

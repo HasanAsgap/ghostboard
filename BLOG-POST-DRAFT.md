@@ -8,9 +8,7 @@
 >
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
-> - Demo video: [PASTE THE v2 YOUTUBE URL AFTER UPLOAD — v2 video (2:45)
->   re-recorded 29 Nov 2026, local file only for now; v1 video:
->   https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W]
+> - Demo video: https://youtu.be/-p9GpmMjCSk (v2, 2:51, public, uploaded 29 Nov 2026; v1 video: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W)
 >
 > v2 update (29 Nov 2026): the post below now covers the Sync Packet
 > feature, the Emergency Board, and the QR encoder — the parts that
