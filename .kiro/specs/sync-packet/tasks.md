@@ -52,7 +52,7 @@ record the order the work happened and the verification for each.
   - Verified: duration < 180 s; file at
     `~/workspace/video-build/ghostboard-v2/ghostboard-demo-v2.mp4`.
 - [x] 7. Full verification pass
-  - `node --check` on all JS; all 65 tests green; DOM smoke green;
+  - `node --check` on all JS; all 66 tests green; DOM smoke green;
     HTTP serve + curl 200; LICENSE present; `.kiro` at root and not
     ignored; live GitHub Pages URL reachable.
 

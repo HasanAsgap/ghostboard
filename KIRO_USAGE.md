@@ -50,7 +50,7 @@ project is also submitted for the **Best Kiro Crew App** bonus prize.
   structure (repo map, storage key). The v2 scope names Sync Packets
   as the deliberate substitute for real-time sync.
 - **Hooks** (`.kiro/hooks/on-save.json`): on saving any `.js` file,
-  run the syntax checks and the full test suite (65 tests). The hook
+  run the syntax checks and the full test suite (66 tests). The hook
   caught real mistakes in both versions: a wrong property test in v1
   (the test, not the code, was wrong) and a Reed–Solomon generator
   bug in the from-scratch QR encoder in v2 (caught by the

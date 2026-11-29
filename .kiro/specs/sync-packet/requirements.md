@@ -78,7 +78,7 @@ Sync Packets are the BBS "sneakernet": the board carried on foot.
 - Nothing in this feature adds an account, a server, or a network
   call. The board still opens with its seed and works from `file://`.
 - All v1 tests still pass; the new modules have their own test files.
-- Acceptance: full suite green (65 tests); the DOM smoke run passes
+- Acceptance: full suite green (66 tests); the DOM smoke run passes
   (boards, themes, offline post, export/import, QR).
 
 ## Non-goals (v2)

@@ -112,7 +112,7 @@ node tests/qr.test.js            # 12 tests: standard tables, matrix, independen
 ```
 
 No test framework — plain `node:assert`, runnable with stock Node 18+.
-65 tests total.
+66 tests total.
 
 ## Repo structure
 
@@ -150,7 +150,7 @@ Full write-up in `KIRO_USAGE.md` (root) and `.kiro/kiro-usage.md`. In short:
 spec-driven development — v1 in `.kiro/specs/ghostboard/`, v2 (Sync Packets)
 in `.kiro/specs/sync-packet/` — steering docs for product/tech/structure,
 four custom Crew agents (`.kiro/agents/`), a save hook that runs syntax
-checks and the full test suite (65 tests), filesystem MCP, and
+checks and the full test suite (66 tests), filesystem MCP, and
 property-based testing for the fair-price rule, the sync merge, and the
 QR encoder. The `.kiro/` directory is part of the repo by design — see
 `.gitignore`, which deliberately does not ignore it.

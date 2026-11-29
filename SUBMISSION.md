@@ -5,7 +5,7 @@
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
 > - Demo video v1: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
-> - Demo video v2 (2:45, re-recorded 29 Nov 2026): local file, NOT yet
+> - Demo video v2 (2:51, re-recorded 29 Nov 2026): local file, NOT yet
 >   uploaded — upload to YouTube as public, then paste the link here
 >   and in the Devpost form (it replaces the v1 link).
 > Contact for the submission: aldyfitry67@gmail.com
@@ -81,7 +81,7 @@ write-up. Summary: spec-driven development in Kiro IDE — v1 in
 `.kiro/specs/ghostboard/`, v2 (Sync Packets) in
 `.kiro/specs/sync-packet/` — steering docs for product/tech/structure,
 four custom Crew agents (`.kiro/agents/`), an on-save hook that runs
-syntax checks and the full test suite (65 tests), filesystem MCP, and
+syntax checks and the full test suite (66 tests), filesystem MCP, and
 property-based testing for the fair-price rule, the sync merge
 (idempotence, commutativity), and the QR encoder (standard tables,
 independent Reed–Solomon syndromes). Kiro CLI/Web were not used for
@@ -120,26 +120,28 @@ this build. Kiro never touched accounts or the submission itself.
 - Tests: `node tests/price-check.test.js`,
   `node tests/app-logic.test.js`, `node tests/wiring.test.js`,
   `node tests/sync-packet.test.js`, `node tests/qr.test.js`
-  (65 tests, no framework, no network).
+  (66 tests, no framework, no network).
 
-## Demo video script v2 (< 3 minutes, total ≈ 165 seconds)
+## Demo video script v2 (< 3 minutes, total ≈ 171 seconds / 2:51)
 Upload to YouTube, public. Screen recording + voiceover, no music.
 The v2 video replaces the v1 video (same YouTube slot if the entrant
 re-uploads; the old link stays valid until then).
+Local file (not yet uploaded): `ghostboard-demo-v2.mp4` — see the
+entrant's handoff for the path.
 
 | Time | Shot | Narration |
 |---|---|---|
-| 0:00–0:12 | Title card: "When the power dies, the board keeps working." | "The power is out. The village has no signal — and still needs to know where the shelter is, who needs fuel, and who is missing. This is GhostBoard." |
-| 0:12–0:25 | Emergency Board open, 12 blackout notices, lantern green | "Three boards in one app. The Emergency Board: shelter, water, fuel, a missing neighbor. No login, no server." |
-| 0:25–0:45 | DevTools: Offline + hard reload — board still loads | "Now I cut the network in DevTools and hard-reload. The board still opens — the service worker cached it. Offline is a feature here, not an error." |
-| 0:45–1:05 | Tick "simulate offline", lantern dims, post an emergency notice | "Offline, the lantern dims — and posting still works. The notice is saved on the phone, waiting to sync." |
-| 1:05–1:25 | Export board (.ghost), file downloads | "The board travels without a network. One click exports it as a .ghost file — plain JSON, carried on foot, on a memory card." |
-| 1:25–1:45 | Second window: import the packet — "1 new · 0 updated · 12 already had" | "On a second phone, I import it. One new notice, twelve already had — matched by content hash, so nothing is ever duplicated." |
-| 1:45–2:05 | Kiro IDE: `.kiro/specs/sync-packet/`, Packet Courier agent | "It was built spec-first in Kiro: requirements, design, tasks — and a fourth crew agent, the Packet Courier, whose only job is carrying packets between phones." |
-| 2:05–2:25 | Toggle CRT → Modern; command bar at the bottom | "Two themes — CRT and High-Contrast Modern — and a command bar that never leaves the screen. B, P, S, T, question mark." |
-| 2:25–2:45 | Closing shot: harbor board, lantern green | "GhostBoard. When the power dies, the board keeps working — for places the algorithm forgot." |
+| 0:00–0:03 | Title card: "When the power dies, the board keeps working." | "When the power dies, the board keeps working." |
+| 0:03–0:35 | Emergency Board open, 12 blackout notices, lantern green | "The power is out. The village has no signal — and still needs to know where the shelter is, who needs fuel, and who is missing. This is GhostBoard: three boards in one app. The Emergency Board — shelter, water, fuel, a missing neighbor. The daily harbor board, and a mutual-aid board for shared tools and shared work. Every notice is checked on the device by the crew: moderation, language, and a fair-price warning when a catch sells too cheap. No login, no server, no tracking." |
+| 0:35–1:03 | DevTools: Offline + hard reload — board still loads | "Now I cut the network in DevTools and hard-reload. The board still opens — the service worker cached the whole app shell. Twelve notices, the post form, the fair-price table — everything is on the device. The lantern stays honest the whole time: green when online, dim when offline, flickering while it syncs. A fisher can read it at five in the morning on a boat, without reading anything at all. Offline is a feature here, not an error." |
+| 1:03–1:18 | Tick "simulate offline", lantern dims, post an emergency notice | "Offline, the lantern dims — and posting still works. This emergency notice is saved on the phone, waiting to sync, with its queued badge. When the connection returns, the queue clears and the lantern turns green. Nothing was lost." |
+| 1:18–1:39 | Export board (.ghost), file downloads | "The board travels without a network. One click exports it as a dot-ghost file — plain JSON with a content hash on every notice — carried on foot, on a memory card, to the next phone. The packet is plain JSON: any phone can read it, no app store, no account. The file name carries the board and the time, so a packet never gets confused with another." |
+| 1:39–1:54 | Second window: import the packet — "1 new · 0 updated · 12 already had" | "On a second phone, I import it. One new notice, twelve already had — matched by content hash, so nothing is ever duplicated. When the same notice arrives edited, the newer copy wins. The merge report says so in plain words." |
+| 1:54–2:23 | Kiro IDE: `.kiro/specs/sync-packet/`, Packet Courier agent | "It was built spec-first in Kiro: requirements, design, tasks — and a fourth crew agent, the Packet Courier, whose only job is carrying packets between phones. Sixty-five tests, no framework, no network — and the hook runs them on every save. The QR encoder was even written from scratch, and its own tests caught a real bug before the demo was recorded. The spec, the tests, and the hook that runs them are all in the repo, in the dot-kiro folder." |
+| 2:23–2:44 | Toggle CRT → Modern; command bar at the bottom | "Two themes — CRT and High-Contrast Modern — and a command bar that never leaves the screen. The Modern theme is high-contrast light, built for bright sun on the pier and for readers who need stronger contrast. B for board, P for post, S for sync, T for theme, question mark for help. Every control works from the keyboard." |
+| 2:44–2:51 | End card: repo URL, "No login · No server · No tracking" | "GhostBoard. When the power dies, the board keeps working — for places the algorithm forgot." |
 
-Total: ≈ 165 seconds including transitions. Keep it under 180.
+Total: ≈ 171 seconds (2:51) including transitions. Under the 180-second limit.
 
 ## Blog outline (Bonus Blog Prize)
 Title: **"I rebuilt the BBS with a crew of ghosts — Kiroween 2026"**
@@ -175,7 +177,7 @@ now, the code is just the second draft.
       `.kiro/` at root, not in `.gitignore`) — entrant's account.
 - [ ] Deploy the live URL (GitHub Pages: Settings → Pages → deploy
       from the main branch) and paste it above.
-- [ ] Upload the v2 demo video (2:45, local file — see the video script
+- [ ] Upload the v2 demo video (2:51, local file — see the video script
       above) to YouTube as public, paste the link in the Devpost form.
       It replaces the v1 link.
 - [ ] Publish the blog post + the social post (drafts in
