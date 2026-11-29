@@ -24,10 +24,15 @@ var root = path.join(__dirname, '..');
 var html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 var appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
-check('index.html loads price-check.js before app.js', function () {
-  var a = html.indexOf('price-check.js');
-  var b = html.indexOf('app.js');
-  assert.ok(a !== -1 && b !== -1 && a < b, 'price-check.js must load first');
+check('index.html loads scripts in order: price-check, sync-packet, qr, app', function () {
+  var order = ['price-check.js', 'sync-packet.js', 'qr.js', 'app.js'];
+  var prev = -1;
+  order.forEach(function (f) {
+    var i = html.indexOf(f);
+    assert.ok(i !== -1, 'missing script: ' + f);
+    assert.ok(i > prev, f + ' must load after the previous script');
+    prev = i;
+  });
 });
 
 check('index.html links styles.css, manifest and icon', function () {
@@ -65,10 +70,33 @@ check('every data-i18n key in the HTML exists in EN and ID', function () {
 });
 
 check('every script / stylesheet the HTML references exists on disk', function () {
-  ['index.html', 'styles.css', 'app.js', 'price-check.js',
+  ['index.html', 'styles.css', 'app.js', 'price-check.js', 'sync-packet.js', 'qr.js',
    'manifest.webmanifest', 'icon.svg', 'sw.js'].forEach(function (f) {
     assert.ok(fs.existsSync(path.join(root, f)), 'missing file: ' + f);
   });
+});
+
+check('service worker caches every script and stylesheet the HTML loads', function () {
+  var sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  var refs = {};
+  var re = /(?:src|href)="([^"]+\.(?:js|css))"/g;
+  var m;
+  while ((m = re.exec(html)) !== null) refs[m[1]] = true;
+  Object.keys(refs).forEach(function (f) {
+    assert.ok(sw.indexOf("'" + f + "'") !== -1, 'sw.js SHELL is missing: ' + f);
+  });
+});
+
+check('sync panel and command bar exist in the HTML', function () {
+  ['sync-panel', 'export-packet', 'copy-packet', 'import-btn', 'import-file',
+   'sync-result', 'qr-notice', 'show-qr', 'qr-canvas', 'qr-note',
+   'board-select', 'board-name', 'board-desc', 'theme-crt', 'theme-modern',
+   'cmd-bar', 'cmd-help'].forEach(function (id) {
+    assert.ok(html.indexOf('id="' + id + '"') !== -1, 'missing id: ' + id);
+  });
+  assert.ok(html.indexOf('data-cmd="board"') !== -1);
+  assert.ok(html.indexOf('data-cmd="sync"') !== -1);
+  assert.ok(html.indexOf('data-cmd="theme"') !== -1);
 });
 
 console.log('\n' + passed + ' wiring tests passed.');

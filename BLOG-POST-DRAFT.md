@@ -8,7 +8,13 @@
 >
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
-> - Demo video: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
+> - Demo video: [PASTE THE v2 YOUTUBE URL AFTER UPLOAD — v2 video (2:45)
+>   re-recorded 29 Nov 2026, local file only for now; v1 video:
+>   https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W]
+>
+> v2 update (29 Nov 2026): the post below now covers the Sync Packet
+> feature, the Emergency Board, and the QR encoder — the parts that
+> turned a nostalgia demo into infrastructure for a blackout.
 
 ## The dead tech: a bulletin board for a village the algorithm forgot
 
@@ -84,6 +90,49 @@ understood at a glance, the whole board fails — so the spooky theme
 is not decoration. The lantern *is* the connection state, the fog
 *is* the sync, and the ghosts *are* the crew. The haunting earns its
 keep.
+
+## v2: the board that survives a blackout
+
+The first version was easy to dismiss as nostalgia — a cute BBS for a
+fishing village. So the second version asked a harder question: what
+does the board do the night the power dies?
+
+That night the village still needs to know where the shelter is, who
+has fuel for the generator, where the well water is, and whether the
+78-year-old who went to check his boat came home. A group chat cannot
+answer that — there is no signal. A marketplace cannot answer that —
+there is no server. So GhostBoard v2 added an Emergency Board with
+exactly those notices, and a way for the board to travel without a
+network at all.
+
+## Sync Packets: the board, carried on foot
+
+A Sync Packet is the board as a file. One phone exports it as
+`.ghost` — plain JSON — and another phone imports it. Notices are
+matched by content hash, so nothing is ever duplicated; when the same
+notice arrives edited, the newer copy wins. The merge rules are three
+properties, written as tests before the demo existed: importing your
+own board back adds nothing, merging the same packet twice adds
+nothing the second time, and disjoint packets commute.
+
+One notice can also travel as a QR code, from an encoder written from
+scratch (byte mode, error-correction level L, versions 1–10 — the
+app's no-dependency rule left no library to reach for). And here the
+spec forced an honest behavior I would not have written on my own: a
+long notice does not fit in a QR code, so the app says so instead of
+emitting a code nobody can scan. A QR code that cannot be scanned is
+worse than no QR code.
+
+The encoder also gave the build its best bug story. The Reed–Solomon
+generator polynomial was built lowest-first — the two terms of
+`(x - a^i)` swapped — and the bug was invisible to every structural
+check: the finder patterns were right, the format words were right,
+the matrix was complete. What caught it was the test's independent
+syndrome check — its own GF(256), no shared tables — which recomputed
+every block's syndromes and found them non-zero. Two lines swapped,
+twelve tests green. That is the spec-first workflow paying for itself
+in the exact place vibe coding would have shipped a broken QR code
+and found out from a judge's phone.
 
 ## What the on-save hook caught
 

@@ -4,7 +4,10 @@
 > itself.
 > - Repo: https://github.com/HasanAsgap/ghostboard
 > - Live app: https://hasanasgap.github.io/ghostboard/
-> - Demo video: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
+> - Demo video v1: https://youtu.be/r-FhGDmgzc0?si=ro5dy824B05Sj20W
+> - Demo video v2 (2:45, re-recorded 29 Nov 2026): local file, NOT yet
+>   uploaded — upload to YouTube as public, then paste the link here
+>   and in the Devpost form (it replaces the v1 link).
 > Contact for the submission: aldyfitry67@gmail.com
 
 ## Title
@@ -42,30 +45,47 @@ readable by everyone. Rebuilt for 2026, it is:
 - **Offline-first.** It works in airplane mode. A lantern in the header
   shows the connection state; posts made offline are saved on the
   device and visibly sync when the connection returns.
+- **Built for the blackout, not just the harbor.** Three boards in one
+  app: the daily harbor board, an **Emergency Board** (shelter, water,
+  fuel, missing neighbors — the board as resilient community
+  infrastructure when the power dies), and a **Mutual Aid** board
+  (gotong royong: shared tools, boats, work).
+- **Sync Packets — the board travels without a network.** Export the
+  board as a `.ghost` file, carry it to another phone on a memory
+  card, and import it there. Notices are matched by content hash, so
+  nothing is ever duplicated; when the same notice arrives edited,
+  the newer copy wins. One notice can also be shared as a QR code
+  (from-scratch encoder, no library) — or honestly refused, when it
+  is too long for a QR code to hold.
 - **Fair by design.** Every catch is checked against a harbor price
   guide. A price more than 20% below the fair low shows a warning —
   "Below fair price — check with the buyer" — because a fisher with
   melting ice cannot negotiate.
-- **Checked by a crew, not an algorithm.** Three ghost agents check
+- **Checked by a crew, not an algorithm.** Four ghost agents check
   every notice on-device: Harbor Master (moderation), Translator
-  (EN/ID), Price Watcher (fair price). Each listing shows its badges.
-- **Bilingual and light.** EN/ID toggle, no login, no server, no
-  tracking, plain HTML/CSS/JS that runs on the cheapest Android phone.
+  (EN/ID), Price Watcher (fair price), and Packet Courier (carries
+  Sync Packets between phones). Each listing shows its badges.
+- **Bilingual, themed, and keyboard-first.** EN/ID toggle; CRT and
+  High-Contrast Modern themes; a persistent BBS command bar
+  (`[B]oard [P]ost [S]ync [T]heme [?] Help`) with shortcuts. No
+  login, no server, no tracking, plain HTML/CSS/JS that runs on the
+  cheapest Android phone.
 
 It opens with 12 realistic listings from Jatirejo Harbor, Pasuruan,
 Indonesia — including one catch priced far too low, so the warning is
 visible in the first ten seconds.
 
 ## How Kiro was used (paste into Devpost)
-See `.kiro/kiro-usage.md` for the full write-up. Summary: spec-driven
-development in Kiro IDE (requirements → design → tasks in
-`.kiro/specs/ghostboard/`), steering docs for product/tech/structure,
-three custom Crew agents (`.kiro/agents/`), an on-save hook that runs
-syntax checks and the full test suite, filesystem MCP, and
-property-based testing for the fair-price rule (for every species:
-50% of the fair low always warns; any in-range price never warns).
-Kiro CLI/Web were not used for this build. Kiro never touched accounts
-or the submission itself.
+See `KIRO_USAGE.md` (root) and `.kiro/kiro-usage.md` for the full
+write-up. Summary: spec-driven development in Kiro IDE — v1 in
+`.kiro/specs/ghostboard/`, v2 (Sync Packets) in
+`.kiro/specs/sync-packet/` — steering docs for product/tech/structure,
+four custom Crew agents (`.kiro/agents/`), an on-save hook that runs
+syntax checks and the full test suite (65 tests), filesystem MCP, and
+property-based testing for the fair-price rule, the sync merge
+(idempotence, commutativity), and the QR encoder (standard tables,
+independent Reed–Solomon syndromes). Kiro CLI/Web were not used for
+this build. Kiro never touched accounts or the submission itself.
 
 ## Testing instructions for judges (paste into the private field)
 - **Live app URL:** https://hasanasgap.github.io/ghostboard/
@@ -83,29 +103,43 @@ or the submission itself.
      queued badge clears.
   5. Switch EN → ID: labels and listing titles change language.
   6. "Reset demo data" restores the 12 seed listings.
+- Try the Sync Packet path (60 seconds):
+  1. Click "Export board (.ghost)" — a file downloads.
+  2. Open the board in a second browser and click "Import packet…",
+     then pick the file. The result reads "0 new · 0 updated ·
+     12 already had" — the content-hash dedupe.
+  3. Post a new notice on the first phone, export again, import on
+     the second: "1 new · 0 updated · 12 already had".
+  4. Switch boards (top of the board): Emergency Board shows the
+     blackout notices; Mutual Aid shows gotong royong.
+  5. Toggle CRT → Modern in the header (or press `T`): the whole
+     palette switches to high-contrast light.
 - Or run it locally: `python3 -m http.server 8000`, open
   http://localhost:8000. Or just open `index.html` — everything
   works except the optional service-worker cache.
 - Tests: `node tests/price-check.test.js`,
-  `node tests/app-logic.test.js`, `node tests/wiring.test.js`
-  (33 tests, no framework, no network).
+  `node tests/app-logic.test.js`, `node tests/wiring.test.js`,
+  `node tests/sync-packet.test.js`, `node tests/qr.test.js`
+  (65 tests, no framework, no network).
 
-## Demo video script (< 3 minutes, total ≈ 175 seconds)
+## Demo video script v2 (< 3 minutes, total ≈ 165 seconds)
 Upload to YouTube, public. Screen recording + voiceover, no music.
+The v2 video replaces the v1 video (same YouTube slot if the entrant
+re-uploads; the old link stays valid until then).
 
 | Time | Shot | Narration |
 |---|---|---|
-| 0:00–0:15 | Board open, 12 listings, lantern green | "This is GhostBoard. It brings the bulletin board — the BBS — back to life for fishing villages the algorithm forgot. No login, no server." |
-| 0:15–0:35 | Click "Catch for Sale" (6), search "cumi" (1), open seed-05 | "Twelve notices from Jatirejo Harbor. And this one — tongkol at 12,000 rupiah — is flagged below fair price, before anyone gets hurt." |
-| 0:35–0:55 | Crew panel + badges on a card | "Three ghost agents check every notice on the device: moderation, language, and price. You can see their verdicts on every card." |
-| 0:55–1:20 | Tick "simulate offline", lantern dims, post a catch | "Now offline. The lantern dims — and posting still works. The notice is saved on the phone, waiting to sync." |
-| 1:20–1:45 | Untick, lantern flickers then green, badge clears | "Back online, the queue syncs and the lantern turns green. Nothing was lost." |
-| 1:45–2:05 | Toggle EN → ID | "It speaks the harbor's language — Indonesian and English, one tap." |
-| 2:05–2:30 | Fair-price table + `price-check.js` in the editor | "Prices come from a visible table, checked by tests — for every fish, half the fair price always warns, and a fair price never does." |
-| 2:30–2:45 | `.kiro/` folder: specs, agents, hooks | "And it was built spec-first in Kiro: requirements, three crew agents, and a hook that runs the tests on every save." |
-| 2:45–2:55 | Closing shot: board, lantern green | "GhostBoard. The BBS is back — for places the algorithm forgot." |
+| 0:00–0:12 | Title card: "When the power dies, the board keeps working." | "The power is out. The village has no signal — and still needs to know where the shelter is, who needs fuel, and who is missing. This is GhostBoard." |
+| 0:12–0:25 | Emergency Board open, 12 blackout notices, lantern green | "Three boards in one app. The Emergency Board: shelter, water, fuel, a missing neighbor. No login, no server." |
+| 0:25–0:45 | DevTools: Offline + hard reload — board still loads | "Now I cut the network in DevTools and hard-reload. The board still opens — the service worker cached it. Offline is a feature here, not an error." |
+| 0:45–1:05 | Tick "simulate offline", lantern dims, post an emergency notice | "Offline, the lantern dims — and posting still works. The notice is saved on the phone, waiting to sync." |
+| 1:05–1:25 | Export board (.ghost), file downloads | "The board travels without a network. One click exports it as a .ghost file — plain JSON, carried on foot, on a memory card." |
+| 1:25–1:45 | Second window: import the packet — "1 new · 0 updated · 12 already had" | "On a second phone, I import it. One new notice, twelve already had — matched by content hash, so nothing is ever duplicated." |
+| 1:45–2:05 | Kiro IDE: `.kiro/specs/sync-packet/`, Packet Courier agent | "It was built spec-first in Kiro: requirements, design, tasks — and a fourth crew agent, the Packet Courier, whose only job is carrying packets between phones." |
+| 2:05–2:25 | Toggle CRT → Modern; command bar at the bottom | "Two themes — CRT and High-Contrast Modern — and a command bar that never leaves the screen. B, P, S, T, question mark." |
+| 2:25–2:45 | Closing shot: harbor board, lantern green | "GhostBoard. When the power dies, the board keeps working — for places the algorithm forgot." |
 
-Total: ≈ 175 seconds including transitions. Keep it under 180.
+Total: ≈ 165 seconds including transitions. Keep it under 180.
 
 ## Blog outline (Bonus Blog Prize)
 Title: **"I rebuilt the BBS with a crew of ghosts — Kiroween 2026"**
@@ -141,10 +175,12 @@ now, the code is just the second draft.
       `.kiro/` at root, not in `.gitignore`) — entrant's account.
 - [ ] Deploy the live URL (GitHub Pages: Settings → Pages → deploy
       from the main branch) and paste it above.
-- [ ] Record the demo video from the script above (< 3 min), upload
-      to YouTube as public, paste the link in the Devpost form.
-- [ ] Publish the blog post + the social post (drafts above) during
-      the submission period; paste both URLs in the form.
+- [ ] Upload the v2 demo video (2:45, local file — see the video script
+      above) to YouTube as public, paste the link in the Devpost form.
+      It replaces the v1 link.
+- [ ] Publish the blog post + the social post (drafts in
+      BLOG-POST-DRAFT.md, updated for v2) during the submission
+      period; paste both URLs in the form.
 - [ ] Kiro credits: request 4,000 credits before **2 Dec 2026 03:00 WIB**
       (account / credit claim is the entrant's side — see the account
       note in the project research file).

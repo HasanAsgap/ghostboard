@@ -27,11 +27,16 @@ need stable internet, and nobody can see whether the offered price is fair.
 
 ## Scope — in / out
 - IN: posting/reading in 4 categories, offline queue + sync, fair-price
-  check, crew badges, EN/ID toggle, seed demo data, reset.
+  check, crew badges, EN/ID toggle, seed demo data, reset, **Sync
+  Packets (.ghost export/import, content-hash dedupe, single-notice
+  QR), three boards (harbor / emergency / mutual aid), CRT +
+  High-Contrast Modern themes, persistent BBS command bar**.
 - OUT: user accounts, payments, chat, real-time multi-user sync, live
   market prices, push notifications, image uploads. Each of these is a
   real need, but each would add a server, an account, or a cost — the
   opposite of this product's promise. They belong in a follow-up, not v1.
+  **Sync Packets are the deliberate substitute for real-time sync: a
+  file carried by a person, not a connection.**
 
 ## Voice
 Plain, warm, a little haunted. The ghosts are the crew, not the product:

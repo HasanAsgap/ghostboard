@@ -134,14 +134,54 @@ check('crew check on a user post: translation pending (one language only)', func
   assert.equal(c.translation.status, 'pending');
 });
 
+/* --- boards --- */
+check('three boards exist, 12 listings each, all 4 categories covered', function () {
+  assert.deepEqual(App.BOARD_ORDER, ['harbor', 'emergency', 'mutual']);
+  App.BOARD_ORDER.forEach(function (id) {
+    var b = App.SEED_BOARDS[id];
+    assert.equal(b.listings.length, 12, id + ' must hold 12 listings');
+    var cats = {};
+    b.listings.forEach(function (l) { cats[l.category] = true; });
+    assert.deepEqual(Object.keys(cats).sort(),
+      ['announcements', 'catch', 'jobs', 'lost'], id + ' categories');
+  });
+});
+
+check('boardSeed returns an independent copy (mutating it never touches the seed)', function () {
+  var copy = App.boardSeed('emergency');
+  copy[0].title = 'MUTATED';
+  assert.notEqual(App.SEED_BOARDS.emergency.listings[0].title, 'MUTATED');
+  assert.notEqual(App.boardSeed('harbor')[0].id, App.boardSeed('emergency')[0].id);
+});
+
+check('emergency board is the blackout board: shelter, fuel, missing neighbor', function () {
+  var titles = App.SEED_BOARDS.emergency.listings.map(function (l) { return l.title; }).join(' ');
+  assert.ok(titles.indexOf('shelter') !== -1);
+  assert.ok(titles.indexOf('fuel') !== -1);
+  assert.ok(titles.indexOf('Missing') !== -1);
+});
+
 /* --- i18n --- */
 check('i18n toggle: EN and ID strings differ for every key used', function () {
-  var keys = ['tagline', 'online', 'offline', 'postTitle', 'fSubmit', 'crewTitle', 'belowFair'];
+  var keys = ['tagline', 'online', 'offline', 'postTitle', 'fSubmit', 'crewTitle', 'belowFair',
+    'boardLabel', 'syncTitle', 'exportBtn', 'qrLabel', 'how4', 'footer', 'cmdHelp'];
   keys.forEach(function (k) {
     assert.notEqual(App.t('en', k), App.t('id', k), k + ' must differ between EN and ID');
     assert.ok(App.t('en', k).length > 0);
     assert.ok(App.t('id', k).length > 0);
   });
+});
+
+check('i18n dictionaries have identical key sets (no key missing in either language)', function () {
+  var enKeys = Object.keys(App.I18N.en).sort();
+  var idKeys = Object.keys(App.I18N.id).sort();
+  assert.deepEqual(enKeys, idKeys);
+});
+
+check('fmt fills {placeholders}', function () {
+  assert.equal(App.fmt('Exported {file} — {count} notices.', { file: 'a.ghost', count: 12 }),
+    'Exported a.ghost — 12 notices.');
+  assert.equal(App.fmt('Hello {missing}', {}), 'Hello {missing}');
 });
 
 console.log('\n' + passed + ' app-logic tests passed.');

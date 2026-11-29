@@ -24,12 +24,17 @@
       <span id="lantern" class="lantern on" aria-hidden="true"></span>
       <span id="net-status-text">Online — the lantern is lit</span>
     </div>
+    <div class="theme-toggle" role="group" aria-label="Display theme">
+      <button type="button" id="theme-crt" class="active">CRT</button>
+      <button type="button" id="theme-modern">Modern</button>
+    </div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="lang-en" class="active">EN</button>
       <button type="button" id="lang-id">ID</button>
     </div>
   </div>
 </header>
+<div class="crt-overlay" aria-hidden="true"></div>
 
 <div id="fog-bar" class="fog-bar" aria-hidden="true"><span>〜 〜 〜</span></div>
 <p id="queue-banner" class="queue-banner" hidden></p>
@@ -37,9 +42,17 @@
 <main class="layout">
   <section class="board-section" aria-label="Community board">
     <div class="board-head">
-      <h2>⚓ Jatirejo Harbor</h2>
+      <h2 id="board-name">⚓ Jatirejo Harbor</h2>
       <p id="count-text" class="count"></p>
     </div>
+    <label class="board-picker"><span data-i18n="boardLabel">Board</span>
+      <select id="board-select">
+        <option value="harbor">⚓ Jatirejo Harbor</option>
+        <option value="emergency">🚨 Emergency Board — Blackout</option>
+        <option value="mutual">🤝 Mutual Aid — Gotong Royong</option>
+      </select>
+    </label>
+    <p id="board-desc" class="muted board-desc"></p>
     <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
     <input id="search-input" class="search" type="search" data-i18n-ph="searchPh" placeholder="Search the board…" aria-label="Search the board">
     <div id="board" class="board"></div>
@@ -85,6 +98,26 @@
       <button type="button" id="reset-demo" class="secondary" data-i18n="reset">Reset demo data</button>
     </section>
 
+    <section class="panel" id="sync-panel" aria-label="Sync packets">
+      <h2 data-i18n="syncTitle">Sync Packets — carry the board on foot</h2>
+      <p data-i18n="syncIntro">No signal? No problem. Export the board as a .ghost file, carry it to another phone, and import it there. Notices are matched by content hash, so nothing is ever duplicated.</p>
+      <div class="btn-row">
+        <button type="button" id="export-packet" class="secondary" data-i18n="exportBtn">Export board (.ghost)</button>
+        <button type="button" id="copy-packet" class="secondary" data-i18n="copyBtn">Copy packet JSON</button>
+        <button type="button" id="import-btn" class="secondary" data-i18n="importBtn">Import packet…</button>
+        <input type="file" id="import-file" accept=".ghost,application/json,.txt" hidden>
+      </div>
+      <p id="sync-result" class="sync-result" role="status" aria-live="polite"></p>
+      <div class="qr-box">
+        <label><span data-i18n="qrLabel">Share one notice as a QR code</span>
+          <select id="qr-notice"></select>
+        </label>
+        <button type="button" id="show-qr" class="secondary" data-i18n="qrBtn">Show QR</button>
+        <canvas id="qr-canvas" class="qr-canvas" hidden></canvas>
+        <p id="qr-note" class="muted"></p>
+      </div>
+    </section>
+
     <section class="panel" aria-label="Crew on duty">
       <h2 data-i18n="crewTitle">Crew on Duty</h2>
       <p data-i18n="crewIntro">Three ghost agents check every notice before it stays on the board. Nothing here calls a server — every check runs on this device.</p>
@@ -113,15 +146,28 @@
       <p data-i18n="how1">1. Read without logging in. The board is public, like a harbor chalkboard.</p>
       <p data-i18n="how2">2. Post while offline. Your notice is saved on this device.</p>
       <p data-i18n="how3">3. Back online, queued notices sync and the lantern turns green.</p>
+      <p data-i18n="how4">4. Carry the board: export a Sync Packet (.ghost) and import it on another phone — no signal needed.</p>
     </section>
   </aside>
 </main>
 
 <footer class="site-footer">
-  <p>GhostBoard — a resurrection of the BBS for places the algorithm forgot. Kiroween 2026 · MIT License · No account, no server, no tracking.</p>
+  <p data-i18n="footer">GhostBoard — when the power dies, the board keeps working. Kiroween 2026 · MIT License · No account, no server, no tracking.</p>
 </footer>
 
+<nav id="cmd-bar" class="cmd-bar" aria-label="Quick commands">
+  <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+  <button type="button" data-cmd="board" title="Go to the board (B)">[B]oard</button>
+  <button type="button" data-cmd="post" title="Post a notice (P)">[P]ost</button>
+  <button type="button" data-cmd="sync" title="Sync packets (S)">[S]ync</button>
+  <button type="button" data-cmd="theme" title="Switch display theme (T)">[T]heme</button>
+  <button type="button" data-cmd="help" title="Show commands (?)">[?] Help</button>
+  <span id="cmd-help" class="cmd-help" hidden data-i18n="cmdHelp">B — board · P — post · S — sync · T — theme · ? — this help</span>
+</nav>
+
 <script src="price-check.js"></script>
+<script src="sync-packet.js"></script>
+<script src="qr.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

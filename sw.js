@@ -9,13 +9,15 @@
 
 'use strict';
 
-var CACHE = 'ghostboard-v1';
+var CACHE = 'ghostboard-v2';
 var SHELL = [
   './',
   'index.html',
   'styles.css',
   'app.js',
   'price-check.js',
+  'sync-packet.js',
+  'qr.js',
   'manifest.webmanifest',
   'icon.svg'
 ];
@@ -46,7 +48,11 @@ self.addEventListener('fetch', function (event) {
     caches.match(event.request).then(function (hit) {
       return hit || fetch(event.request);
     }).catch(function () {
-      return caches.match('index.html');
+      /* Offline and not cached: only a navigation may fall back to the
+       * app shell. Serving index.html as a script or stylesheet would
+       * make the browser parse HTML as JS ("Unexpected token '<'"). */
+      if (event.request.mode === 'navigate') return caches.match('index.html');
+      return Response.error();
     })
   );
 });

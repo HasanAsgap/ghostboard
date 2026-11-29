@@ -20,6 +20,11 @@
 
 * { box-sizing: border-box; }
 
+/* The hidden attribute must win over display rules below (e.g. the QR
+ * canvas sets display:block when drawn — without this, a fresh page
+ * would show an empty white box where the canvas hides). */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -253,6 +258,84 @@ button.secondary {
   font-size: 0.92rem;
 }
 .site-footer p { margin: 0; }
+
+/* ---- Display themes: CRT (default) + High-Contrast Modern ---- */
+.theme-toggle button {
+  min-height: 44px; min-width: 52px;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.theme-toggle button.active { background: var(--accent); color: #08222f; border-color: var(--accent); }
+
+.crt-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+}
+body[data-theme="crt"] .crt-overlay { display: block; }
+body[data-theme="crt"] h1 { text-shadow: 0 0 14px rgba(111, 211, 231, 0.5); }
+
+body[data-theme="modern"] {
+  --bg: #f2f2ee; --bg2: #ffffff; --panel: #ffffff; --panel2: #e9eef2;
+  --ink: #101418; --muted: #3c4750; --line: #6b7883;
+  --lantern: #8a6d00; --lantern-off: #6b7280;
+  --ok: #0b6e2f; --warn: #7a3e00; --warn-bg: #ffefd0;
+  --accent: #0057b8;
+}
+body[data-theme="modern"] .site-header { background: #ffffff; }
+body[data-theme="modern"] .crt-overlay { display: none; }
+body[data-theme="modern"] h1 { text-shadow: none; }
+body[data-theme="modern"] .badge-ok { background: #d9f2e2; color: #0b6e2f; border-color: #0b6e2f; }
+body[data-theme="modern"] .badge-warn { background: #ffefd0; color: #7a3e00; border-color: #7a3e00; }
+body[data-theme="modern"] .badge-muted { background: #e9eef2; color: #3c4750; }
+body[data-theme="modern"] .warning { background: #ffefd0; border-color: #7a3e00; color: #7a3e00; }
+body[data-theme="modern"] .fog-bar { background: #dfe7ec; }
+body[data-theme="modern"] .queue-banner { background: #ffefd0; color: #7a3e00; }
+body[data-theme="modern"] .lang-toggle button.active,
+body[data-theme="modern"] .chip.active,
+body[data-theme="modern"] .theme-toggle button.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+body[data-theme="modern"] button.primary { background: #0057b8; color: #ffffff; }
+body[data-theme="modern"] .lantern.on { box-shadow: 0 0 10px 3px rgba(138, 109, 0, 0.45); }
+body[data-theme="modern"] .form-msg { color: var(--ok); }
+
+/* ---- Board picker ---- */
+.board-picker { display: flex; gap: 10px; align-items: center; margin: 12px 0 4px; font-weight: 600; }
+.board-picker select { width: auto; flex: 1; }
+.board-desc { margin: 0 0 4px; }
+
+/* ---- Sync packets panel ---- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.btn-row button.secondary { width: auto; flex: 1 1 auto; min-width: 140px; margin-top: 0; }
+.sync-result { color: var(--ok); font-weight: 600; margin: 10px 0 0; min-height: 1.4em; }
+.qr-box { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.qr-box label span { display: block; margin-bottom: 4px; font-weight: 600; }
+.qr-box .secondary { width: auto; min-width: 140px; margin-top: 10px; }
+.qr-canvas { display: block; margin: 12px auto; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; max-width: 100%; }
+
+/* ---- Persistent BBS command bar ---- */
+body { padding-bottom: 64px; }
+.cmd-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: flex; gap: 8px; align-items: center;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-top: 2px solid var(--line);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  overflow-x: auto;
+}
+.cmd-prompt { color: var(--lantern); font-weight: 700; flex: none; }
+.cmd-bar button {
+  flex: none;
+  min-height: 40px; padding: 6px 10px;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px;
+  font: inherit; font-size: 0.95rem; cursor: pointer;
+}
+.cmd-bar button:hover, .cmd-bar button:focus-visible { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; }
+.cmd-help { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .lantern.syncing { animation: none; }

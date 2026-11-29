@@ -40,3 +40,13 @@ work happened and the verification for each.
 - Real multi-user sync (needs a server + accounts — out of scope by design).
 - Live market prices (needs a data source + network).
 - Image upload, chat, payments, notifications.
+
+## v2 — Sync Packets (built 29 Nov 2026, spec in `.kiro/specs/sync-packet/`)
+- Sync Packet export/import (`.ghost` JSON, content-hash dedupe,
+  last-writer-wins merge) + single-notice QR (from-scratch encoder).
+- Three boards (harbor / emergency-blackout / mutual-aid), CRT +
+  High-Contrast Modern themes, persistent BBS command bar.
+- New modules `sync-packet.js`, `qr.js`; new tests
+  `tests/sync-packet.test.js`, `tests/qr.test.js`; suite now 65 tests.
+- New agent: Packet Courier (`.kiro/agents/packet-courier.md`).
+- See `.kiro/specs/sync-packet/tasks.md` for the v2 build log.

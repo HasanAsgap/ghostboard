@@ -79,3 +79,29 @@ Kiro never touched accounts, credentials, or the submission itself.
 Account registration, the Kiro credit claim, the GitHub push, the
 video, and the Devpost form are done by the entrant (see
 `SUBMISSION.md` for the checklist).
+
+## v2 — Sync Packets (29 Nov 2026)
+The second spec-driven feature, built the same way: spec first
+(`.kiro/specs/sync-packet/` — requirements → design → tasks), then
+code, then tests, then the demo.
+- **The spec forced the merge contract before the code existed:**
+  dedupe by content hash, last-writer-wins by `Date.parse` (never
+  string order — seeds use `+07:00`, posts use `Z`), malformed
+  listings rejected, and the idempotence + commutativity properties
+  written as tests, not as hopes.
+- **The tests caught a real encoder bug.** The QR encoder is from
+  scratch (byte mode, EC level L, versions 1–10, no library — the
+  app's no-dependency rule left no other option). Its Reed–Solomon
+  generator polynomial was built lowest-first; the independent
+  syndrome check in `tests/qr.test.js` (its own GF(256), no shared
+  tables) caught it. Two-line fix, all 12 QR tests green.
+- **The crew grew by one ghost.** Packet Courier
+  (`.kiro/agents/packet-courier.md`) joins Harbor Master, Translator,
+  and Price Watcher: one agent, one job — carry a packet between
+  phones without losing or duplicating a notice.
+- **Steering held the line.** The product scope now names Sync Packets
+  as the deliberate substitute for real-time sync (a file carried by
+  a person, not a connection), and the tech rules gained rule 8: a
+  feature that cannot be scanned, imported, or merged is not shipped.
+- The on-save hook grew with the code: `sync-packet.js` and `qr.js`
+  in the syntax step, their test files in the test step.

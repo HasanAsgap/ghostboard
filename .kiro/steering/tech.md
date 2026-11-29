@@ -17,8 +17,9 @@
 2. **No secrets, no API keys, no accounts.** Nothing in the repo may
    contain credentials, emails of other people, or tokens.
 3. **Pure logic stays pure.** Pricing, moderation, language detection,
-   filtering, and queue transitions live in functions that run in Node
-   as well as the browser (`price-check.js`, and the UMD export of
+   filtering, queue transitions, packet hashing/merging, and QR
+   encoding live in functions that run in Node as well as the browser
+   (`price-check.js`, `sync-packet.js`, `qr.js`, and the UMD export of
    `app.js`). If a rule cannot be tested in Node, it is written wrong.
 4. **DOM code is guarded.** `app.js` only touches `document`/`window`
    when they exist, so `node --check` and `require()` in tests work.
@@ -30,12 +31,19 @@
    stored-XSS hole.
 7. **Keep files small and named for what they do.** A file a judge
    opens should be understandable in one read.
+8. **A feature that cannot be scanned, imported, or merged is not
+   shipped.** The QR encoder proves itself with standard tables and
+   independent Reed–Solomon syndromes; the packet merge proves
+   itself with idempotence and commutativity. No unverified claim
+   about sync or QR reaches the demo.
 
 ## Quality gates (run before every commit)
 ```sh
-node --check app.js && node --check price-check.js && node --check sw.js
+node --check app.js && node --check price-check.js && node --check sync-packet.js && node --check qr.js && node --check sw.js
 node tests/price-check.test.js
 node tests/app-logic.test.js
 node tests/wiring.test.js
+node tests/sync-packet.test.js
+node tests/qr.test.js
 ```
-All four commands must exit 0. See `.kiro/hooks/on-save.json`.
+All six commands must exit 0. See `.kiro/hooks/on-save.json`.
